@@ -1,0 +1,25 @@
+# Maven / Spring Boot
+backend/target/
+*.jar
+*.war
+*.log
+
+# Node / Vite React
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+.vercel/
+
+# IDEs & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

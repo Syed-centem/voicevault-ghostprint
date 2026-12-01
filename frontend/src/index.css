@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #04070f;
+    color: #f1f5f9;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 45%, transparent 100%);
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(17, 25, 46, 0.84) 0%, rgba(10, 15, 30, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 12px 36px rgba(0, 0, 0, 0.52);
+}
+
+.glass-panel-hover {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.glass-panel-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(129, 140, 248, 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 18px 42px rgba(99, 102, 241, 0.15);
+}
+
+.glass-panel-crimson {
+  background: linear-gradient(180deg, rgba(36, 13, 24, 0.9) 0%, rgba(18, 9, 17, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  box-shadow:
+    inset 0 1px 0 0 rgba(254, 202, 202, 0.08),
+    0 0 36px rgba(239, 68, 68, 0.18);
+}
+
+.glass-panel-emerald {
+  background: linear-gradient(180deg, rgba(11, 30, 29, 0.88) 0%, rgba(8, 20, 22, 0.9) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  box-shadow:
+    inset 0 1px 0 0 rgba(167, 243, 208, 0.08),
+    0 0 32px rgba(16, 185, 129, 0.16);
+}
+
+.glass-panel-amber {
+  background: linear-gradient(180deg, rgba(33, 24, 12, 0.88) 0%, rgba(19, 14, 9, 0.9) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(253, 230, 138, 0.08),
+    0 0 32px rgba(245, 158, 11, 0.16);
+}
+
+@keyframes scanBeam {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.scan-beam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.14), transparent);
+  animation: scanBeam 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.senior-mode {
+  font-size: 1.08rem;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #04070f;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
