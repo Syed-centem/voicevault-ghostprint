@@ -24,7 +24,7 @@ public class ScamCampaignService {
     private final UserRepository userRepository;
 
     public List<ScamIncidentResponse> searchPublicRadar(String query) {
-        String cleanQuery = (query == null || query.isBlank()) ? null : query.trim();
+        String cleanQuery = (query == null) ? "" : query.trim();
         return incidentRepository.searchPublicScamRadar(cleanQuery)
                 .stream()
                 .map(this::toResponse)

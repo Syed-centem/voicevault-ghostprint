@@ -13,9 +13,9 @@ public interface DuressAndScamIncidentRepository extends JpaRepository<DuressAnd
     List<DuressAndScamIncident> findAllByOrderByCreatedAtDesc();
 
     @Query("SELECT d FROM DuressAndScamIncident d WHERE d.incidentType <> 'SILENT_DURESS' " +
-           "AND (:query IS NULL OR LOWER(d.callerPhoneNumber) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(d.extortedUpiId) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(d.scamScriptSummary) LIKE LOWER(CONCAT('%', :query, '%'))) " +
+           "AND (LOWER(COALESCE(d.callerPhoneNumber, '')) LIKE LOWER(CONCAT('%', :query, '%')) " +
+           "OR LOWER(COALESCE(d.extortedUpiId, '')) LIKE LOWER(CONCAT('%', :query, '%')) " +
+           "OR LOWER(COALESCE(d.scamScriptSummary, '')) LIKE LOWER(CONCAT('%', :query, '%'))) " +
            "ORDER BY d.confirmationCount DESC, d.createdAt DESC")
     List<DuressAndScamIncident> searchPublicScamRadar(@Param("query") String query);
 
