@@ -140,13 +140,14 @@ public class SafeWordEngine {
             byte[] counterBytes = ByteBuffer.allocate(8).putLong(windowIndex).array();
             byte[] hmac = mac.doFinal(counterBytes);
 
-            int idx1 = (hmac[0] & 0xFF);
-            int idx2 = (hmac[4] & 0xFF);
-            int idx3 = (hmac[8] & 0xFF);
+            int n = PHONETIC_WORDS.length;
+            int idx1 = (hmac[0] & 0xFF) % n;
+            int idx2 = (hmac[4] & 0xFF) % n;
+            int idx3 = (hmac[8] & 0xFF) % n;
 
             // Guarantee 3 distinct words for maximum clarity over voice calls
-            if (idx2 == idx1) idx2 = (idx2 + 17) & 0xFF;
-            if (idx3 == idx1 || idx3 == idx2) idx3 = (idx3 + 43) & 0xFF;
+            if (idx2 == idx1) idx2 = (idx2 + 17) % n;
+            while (idx3 == idx1 || idx3 == idx2) idx3 = (idx3 + 43) % n;
 
             return PHONETIC_WORDS[idx1] + "-" + PHONETIC_WORDS[idx2] + "-" + PHONETIC_WORDS[idx3];
         } catch (Exception e) {
